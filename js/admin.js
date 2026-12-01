@@ -177,6 +177,7 @@ function openAddProduct(rid = "") {
     <input id="pCategory" placeholder="Category" class="modal-input">
     <input id="pImage" placeholder="Image URL" class="modal-input">
     <label class="filter-toggle" style="margin:8px 0"><input type="checkbox" id="pVeg" checked> Veg</label>
+    <label class="filter-toggle" style="margin:8px 0"><input type="checkbox" id="pNonVeg" checked> Non - Veg</label>
     <button class="btn-primary" style="width:100%;padding:12px" onclick="saveProd()">Add</button>
   `);
 }
@@ -189,7 +190,8 @@ function saveProd() {
     price: +document.getElementById("pPrice").value,
     category: document.getElementById("pCategory").value.trim() || "General",
     image: document.getElementById("pImage").value.trim() || "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600",
-    veg: document.getElementById("pVeg").checked
+    veg: document.getElementById("pVeg").checked,
+    nonVeg: document.getElementById("pNonVeg").checked
   };
   if (!d.name || !d.price) return showToast("Name + Price required");
   addFood(d);
