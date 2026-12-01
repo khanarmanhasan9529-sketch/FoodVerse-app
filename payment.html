@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment — Foodverse</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    /* UPI App Buttons */
+    .upi-apps {
+      margin: 20px 0;
+    }
+    .upi-apps-title {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .upi-apps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .upi-app-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .upi-app-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .upi-app-btn:active {
+      transform: translateY(-1px);
+    }
+    .upi-app-btn .app-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+    .btn-phonepe {
+      background: linear-gradient(135deg, #5f259f, #8e44ad);
+    }
+    .btn-gpay {
+      background: linear-gradient(135deg, #4285F4, #34A853);
+    }
+    .btn-paytm {
+      background: linear-gradient(135deg, #00BAF2, #00A5D8);
+    }
+    .btn-bhim {
+      background: linear-gradient(135deg, #ff6600, #ff9933);
+    }
+    .upi-apps-grid.four {
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 380px) {
+      .upi-app-btn { font-size: 12px; padding: 12px 8px; }
+      .upi-app-btn .app-icon { font-size: 16px; }
+    }
+    .divider-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .divider-text::before,
+    .divider-text::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+  </style>
+</head>
+<body data-page="payment">
+  <header class="navbar">
+    <a href="index.html" class="brand">🍔 Foodverse</a>
+    <div class="nav-actions">
+      <button id="themeToggle" class="theme-toggle">
+        <span class="icon sun">☀️</span>
+        <span class="icon moon">🌙</span>
+      </button>
+      <a href="cart.html" class="cart-btn">🛒<span class="badge" id="cartBadge">0</span></a>
+    </div>
+  </header>
+
+  <section class="section">
+    <h1 class="page-title">Complete Payment</h1>
+    <div class="payment-grid">
+      <div class="payment-card">
+        <h2>Scan & Pay via UPI</h2>
+        <p class="muted" style="margin-bottom:6px">Pay to Foodverse bank account</p>
+
+        <!-- QR CODE -->
+        <div id="qrcode" class="qr-box"></div>
+
+        <!-- UPI ID -->
+        <div class="upi-info">
+          <span class="muted">UPI ID:</span>
+          <div class="upi-row">
+            <strong id="upiDisplay">—</strong>
+            <button id="copyUpiBtn" class="copy-btn">📋</button>
+          </div>
+        </div>
+
+        <!-- AMOUNT -->
+        <div class="amount-box">
+          <span>Total (incl. GST)</span>
+          <strong id="payAmount">₹0</strong>
+        </div>
+
+        <!-- DIVIDER -->
+        <div class="divider-text">OR PAY WITH APP</div>
+
+        <!-- UPI APP BUTTONS -->
+        <div class="upi-apps">
+          <div class="upi-apps-grid four">
+            <button onclick="payWithApp('phonepe')" class="upi-app-btn btn-phonepe">
+              <span class="app-icon">📱</span> PhonePe
+            </button>
+            <button onclick="payWithApp('gpay')" class="upi-app-btn btn-gpay">
+              <span class="app-icon">💳</span> Google Pay
+            </button>
+            <button onclick="payWithApp('paytm')" class="upi-app-btn btn-paytm">
+              <span class="app-icon">💰</span> Paytm
+            </button>
+            <button onclick="payWithApp('bhim')" class="upi-app-btn btn-bhim">
+              <span class="app-icon">🏦</span> BHIM
+            </button>
+          </div>
+        </div>
+
+        <!-- OPEN BANK APP (Mobile fallback) -->
+        <a id="openBankBtn" class="btn-open-bank" style="display:none">📱 Open Any UPI App</a>
+
+        <p class="muted" style="font-size:12px;margin:14px 0;text-align:center">
+          ⓘ iPhone users: QR code scan karein (best option)
+        </p>
+
+        <!-- PAID BUTTON -->
+        <button class="btn-primary" id="paidBtn" style="width:100%;padding:14px">✅ I Have Paid</button>
+
+        <p class="note">⏱ Admin verifies in 10 min. Bill sent to your email.</p>
+      </div>
+
+      <div class="bill-summary" id="billSummary"></div>
+    </div>
+  </section>
+
+  <footer class="footer"><p>© 2025 Foodverse</p></footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/payment.js"></script>
+
+  <!-- UPI App Payment Logic -->
+  <script>
+    function payWithApp(appName) {
+      const pending = getData("fv_pending_order", null);
+      if (!pending) {
+        showToast("Order details not found. Please try again.");
+        return;
+      }
+
+      const { payment, order } = pending;
+      const amount = payment.amount;
+      const note = "Order " + (order?.id || payment.orderId || "");
+
+      // Base UPI parameters
+      const upiParams =
+        `pa=${encodeURIComponent(ADMIN_UPI_ID)}` +
+        `&pn=${encodeURIComponent(BUSINESS_NAME)}` +
+        `&am=${amount.toFixed(2)}` +
+        `&cu=INR` +
+        `&tn=${encodeURIComponent(note)}`;
+
+      let appLink = "";
+
+      switch (appName) {
+        case "phonepe":
+          appLink = `phonepe://upi/pay?${upiParams}`;
+          break;
+        case "gpay":
+          // Android: tez://, iOS: gpay://
+          appLink = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+            ? `gpay://upi/pay?${upiParams}`
+            : `tez://upi/pay?${upiParams}`;
+          break;
+        case "paytm":
+          appLink = `paytmmp://upi/pay?${upiParams}`;
+          break;
+        case "bhim":
+          appLink = `upi://pay?${upiParams}`;
+          break;
+        default:
+          appLink = `upi://pay?${upiParams}`;
+      }
+
+      showToast("Opening " + appName.toUpperCase() + "...");
+
+      // Try to open the app
+      const start = Date.now();
+      window.location.href = appLink;
+
+      // Fallback check — if app didn't open within 2 seconds
+      setTimeout(() => {
+        const elapsed = Date.now() - start;
+        if (elapsed < 2500) {
+          // App probably didn't open
+          if (confirm(
+            `${appName.toUpperCase()} app nahi khuli?\n\n` +
+            `Kya aap QR code scan karna chahte hain?`
+          )) {
+            document.getElementById("qrcode").scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      }, 2000);
+    }
+
+    // iPhone detection — hide app buttons (they don't work well on iOS Safari)
+    document.addEventListener("DOMContentLoaded", () => {
+      if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        // Keep buttons but add warning
+        const warning = document.createElement("p");
+        warning.style.cssText = "font-size:11px;color:#f59e0b;text-align:center;margin:8px 0;font-weight:600";
+        warning.textContent = "⚠️ iPhone: App buttons might not work. Use QR code instead.";
+        document.querySelector(".upi-apps").appendChild(warning);
+      }
+    });
+  </script>
+</body>
+</html>

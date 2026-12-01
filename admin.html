@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Foodverse</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+  <header class="navbar admin-navbar">
+  <a href="admin.html" class="brand">🍔 Foodverse Admin</a>
+  <div class="nav-actions">
+    <button id="themeToggle" class="theme-toggle"><span class="icon sun">☀️</span><span class="icon moon">🌙</span></button>
+    <button class="btn-logout" id="logoutBtn">Logout</button>
+  </div>
+</header>
+  <section class="section">
+    <div class="admin-stats">
+      <div class="stat-card"><h3>Restaurants</h3><p id="statRestaurants">0</p></div>
+      <div class="stat-card"><h3>Products</h3><p id="statProducts">0</p></div>
+      <div class="stat-card"><h3>Orders</h3><p id="statOrders">0</p></div>
+      <div class="stat-card"><h3>Pending</h3><p id="statPending">0</p></div>
+      <div class="stat-card"><h3>Revenue</h3><p id="statRevenue">₹0</p></div>
+    </div>
+    <div class="admin-tabs">
+      <button class="tab-btn active" data-tab="restaurants">🏪 Restaurants</button>
+      <button class="tab-btn" data-tab="products">🍕 Products</button>
+      <button class="tab-btn" data-tab="payments">💳 Payments</button>
+      <button class="tab-btn" data-tab="orders">📦 Orders</button>
+    </div>
+    <div class="tab-panel" id="tab-restaurants">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <h2>All Restaurants</h2>
+        <button class="btn-primary" onclick="openAddRestaurant()">+ Add Restaurant</button>
+      </div>
+      <div class="restaurant-grid" id="restaurantsContainer"></div>
+    </div>
+    <div class="tab-panel" id="tab-products" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <h2>Products</h2>
+        <button class="btn-primary" onclick="openAddProduct()">+ Add Product</button>
+      </div>
+      <div id="productsContainer"></div>
+    </div>
+    <div class="tab-panel" id="tab-payments" style="display:none">
+      <h2 style="margin-bottom:16px">Pending Payments (10-min verify)</h2>
+      <div id="paymentsContainer" class="admin-grid"></div>
+    </div>
+    <div class="tab-panel" id="tab-orders" style="display:none">
+      <h2 style="margin-bottom:16px">All Orders</h2>
+      <div id="ordersAdminContainer"></div>
+    </div>
+  </section>
+  <div id="modalRoot"></div>
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

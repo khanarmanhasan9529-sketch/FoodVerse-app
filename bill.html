@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bill — Foodverse</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="bill">
+  <header class="navbar">
+  <a href="index.html" class="brand">🍔 Foodverse</a>
+  <div class="nav-actions">
+    <button id="themeToggle" class="theme-toggle"><span class="icon sun">☀️</span><span class="icon moon">🌙</span></button>
+    <a href="orders.html" class="btn-login">Orders</a>
+  </div>
+</header>
+  <section class="section">
+    <div class="bill-container" id="billContainer"></div>
+    <div class="bill-actions">
+      <button class="btn-primary" onclick="window.print()">🖨 Print</button>
+      <a href="orders.html" class="btn-secondary">Back</a>
+    </div>
+  </section>
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

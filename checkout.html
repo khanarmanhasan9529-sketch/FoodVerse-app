@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Foodverse</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="checkout">
+  <header class="navbar">
+  <a href="index.html" class="brand">🍔 Foodverse</a>
+  <div class="nav-actions">
+    <button id="themeToggle" class="theme-toggle"><span class="icon sun">☀️</span><span class="icon moon">🌙</span></button>
+    <a href="cart.html" class="cart-btn">🛒<span class="badge" id="cartBadge">0</span></a>
+  </div>
+</header>
+  <section class="section">
+    <h1 class="page-title">Checkout</h1>
+    <div class="checkout-grid">
+      <div class="checkout-form">
+        <h2>Delivery Address</h2>
+        <input type="text" id="fullName" placeholder="Full Name">
+        <input type="tel" id="phone" placeholder="Phone (10 digits)" maxlength="10">
+        <textarea id="address" placeholder="Full Address"></textarea>
+        <h3 style="margin-top:16px;margin-bottom:10px">Coupon</h3>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="couponInput" placeholder="WELCOME50 / FOOD10 / FIRST100" style="flex:1">
+          <button class="btn-secondary" id="applyCouponBtn">Apply</button>
+        </div>
+        <div id="couponMsg" style="font-size:13px;margin-top:6px"></div>
+        <button class="btn-primary" id="proceedBtn" style="width:100%;padding:14px;margin-top:16px">Proceed to Payment →</button>
+      </div>
+      <div class="order-summary" id="orderSummary"></div>
+    </div>
+  </section>
+  <footer class="footer"><p>© 2025 Foodverse</p></footer>
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
